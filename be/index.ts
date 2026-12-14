@@ -15,7 +15,9 @@ const gateway = createOpenAI({
 const app = express();
 
 // Allow requests from frontend
-app.use(cors());
+app.use(cors({
+  origin: [ process.env.GITHUB_IO as string ,'http://localhost:5173']
+}));
 
 app.use(express.json());
 
